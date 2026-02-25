@@ -6,14 +6,16 @@ import { Context as LocationContext } from '../context/LocationContext';
 import useLocation from '../hooks/useLocation';
 import TrackForm from '../components/TrackForm';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { GeolocationResponse } from '@react-native-community/geolocation';
 
 const TrackCreateScreen = ({ isFocused }: any) => {
   const {
     state: { recording },
     addLocation,
   } = useContext(LocationContext);
+
   const callback = useCallback(
-    (location: any) => {
+    (location: GeolocationResponse) => {
       addLocation(location, recording);
     },
     [recording],
@@ -24,7 +26,7 @@ const TrackCreateScreen = ({ isFocused }: any) => {
     <SafeAreaView>
       <Text>Create a Track</Text>
       <Map />
-      {err ? <Text>Please enable location services</Text> : null}
+      {err && <Text>Please enable location services</Text>}
       <TrackForm />
     </SafeAreaView>
   );

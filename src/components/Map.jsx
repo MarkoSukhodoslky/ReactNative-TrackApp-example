@@ -24,6 +24,8 @@ const Map = () => {
         latitudeDelta: 0.01,
         longitudeDelta: 0.01,
       }}
+      followsUserLocation
+      showsUserLocation
     >
       <Circle
         // center={currentLocation.coords}
