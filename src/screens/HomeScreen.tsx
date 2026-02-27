@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View } from 'react-native';
 import Map from '../components/Map';
 import TrackCreateScreen from '../screens/TrackCreateScreen';
+import TrackListScreen from './TrackListScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -24,7 +25,7 @@ const HomeScreen = () => {
           options={{
             tabBarStyle: { paddingVertical: 3 },
           }}
-          component={() => <View />}
+          component={() => <TrackListScreen />}
         />
         <Tab.Screen
           name={'Map3'}
