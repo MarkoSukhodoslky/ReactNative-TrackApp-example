@@ -35,7 +35,6 @@ const stopRecording = (dispatch: (arg0: { type: string }) => void) => () => {
 const addLocation =
   (dispatch: (arg0: { type: string; payload: any }) => void) =>
   (location: any, recording: any) => {
-    console.log('adding location');
     dispatch({ type: 'add_current_location', payload: location });
     if (recording) {
       dispatch({ type: 'add_location', payload: location });

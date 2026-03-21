@@ -18,12 +18,14 @@ const fetchTracks =
     const data = await storage.getMany(keys);
 
     dispatch({ type: 'fetch_tracks', payload: data });
-    // console.log(JSON.stringify(data));
   };
 const createTrack = (dispatch: any) => async (name: any, locations: any) => {
-  // await trackerApi.post('/tracks', { name, locations });
-  if (name !== '') await storage.setItem(name, locations);
-  // console.log(`name: ${name}, location: ${JSON.stringify(locations)}`);
+  if (name !== '') await storage.setItem(name, JSON.stringify(locations));
+  console.log(`name: ${name}, location: ${JSON.stringify(locations)}`);
+};
+
+const deleteTrack = (dispatch: any) => async (name: any) => {
+  if (name !== '') await storage.removeItem(name);
 };
 
 export const { Provider, Context } = createDataContext(

@@ -9,6 +9,7 @@ import { Provider as LocationProvider } from './src/context/LocationContext';
 import { Provider as TrackProvider } from './src/context/TrackContext';
 import Map from './src/components/Map';
 import HomeScreen from './src/screens/HomeScreen';
+import TrackDetailScreen from './src/screens/TrackDetailScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -17,13 +18,20 @@ function App() {
     <NavigationContainer>
       <TrackProvider>
         <LocationProvider>
-          <Stack.Navigator initialRouteName={'Initial'}>
+          <Stack.Navigator initialRouteName={'Home'}>
             <Stack.Screen
               options={{
                 headerShown: false,
               }}
-              name="Initial"
+              name="Home"
               component={() => <HomeScreen />}
+            />
+            <Stack.Screen
+              options={{
+                headerShown: false,
+              }}
+              name="TrackDetail"
+              component={() => <TrackDetailScreen />}
             />
           </Stack.Navigator>
         </LocationProvider>

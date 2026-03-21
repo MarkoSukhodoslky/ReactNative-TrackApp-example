@@ -1,8 +1,15 @@
 import React, { useContext, useEffect } from 'react';
-import { StyleSheet, Text, FlatList, TouchableOpacity } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import { Context as TrackContext } from '../context/TrackContext';
 import { ListItem } from '@rneui/base';
+import { useNavigation } from '@react-navigation/native';
 
 interface ItemInterface {
   key: string;
@@ -11,47 +18,52 @@ interface ItemInterface {
 
 const Item = ({ key, data }: ItemInterface) => {
   return (
+    // <View style={{ backgroundColor: 'red', height: 50, width: 50 }}></View>
     <ListItem>
       <ListItem.Content>
-        <ListItem.Title>{key}</ListItem.Title>
+        {/* <Text>{key}</Text> */}
+        <ListItem.Title style={{ width: '80%', color: 'black' }}>
+          {key}
+        </ListItem.Title>
       </ListItem.Content>
       <ListItem.Chevron />
     </ListItem>
   );
 };
 
-const TrackListScreen = ({ navigation }: any) => {
+const TrackListScreen = () => {
+  const navigation = useNavigation();
   const { state, fetchTracks } = useContext(TrackContext);
 
   useEffect(() => {
     fetchTracks();
   }, []);
 
-  console.log(state?.keys());
+  console.log(state);
+  for (var key in state) {
+    if (state.hasOwnProperty(key)) {
+      console.log(state[key]);
+    }
+  }
 
   return (
     <>
       {/* <NavigationEvents onWillFocus={fetchTracks} /> */}
       <FlatList
-        data={state}
+        data={Object.entries(state).map(([key, value]) => ({
+          key,
+          data: value,
+        }))}
         keyExtractor={item => item.key}
-        renderItem={({ item }) => {
-          return (
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('TrackDetail', { key: item.key })
-              }
-            >
-              {/* {() => {
-                for (let i = 0; i < state.keys; i++) {
-                  const element = array[i];
-                  
-                }
-              }} */}
-              <Item key="" />
-            </TouchableOpacity>
-          );
-        }}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            onPress={() =>
+              navigation.navigate('TrackDetail', { key: item.key })
+            }
+          >
+            <Item key={item.key} data={item.data} />
+          </TouchableOpacity>
+        )}
       />
     </>
   );

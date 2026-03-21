@@ -27,13 +27,13 @@ const HomeScreen = () => {
           }}
           component={() => <TrackListScreen />}
         />
-        <Tab.Screen
+        {/* <Tab.Screen
           name={'Map3'}
           options={{
             tabBarStyle: { paddingVertical: 3 },
           }}
           component={() => <Map />}
-        />
+        /> */}
       </Tab.Navigator>
     </View>
   );

@@ -7,6 +7,7 @@ import { GeolocationResponse } from '@react-native-community/geolocation';
 const TrackDetailScreen = ({ navigation }: any) => {
   const { state } = useContext(TrackContext);
   const _id = navigation.getParam('_id');
+  console.log(navigation.getParam('_id'));
 
   const track = state.find((t: { _id: any }) => t._id === _id);
   const initialCoords = track.locations[0].coords;
